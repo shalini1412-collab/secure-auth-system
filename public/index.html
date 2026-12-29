@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureAuth</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>SecureAuth</h1>
+<form id="login"><h2>Welcome back</h2>
+<label>Email<input name="email" type="email" required></label>
+<label>Password<input name="password" type="password" minlength="8" required></label>
+<button>Log in</button>
+<p><a href="#register">Create account</a><a href="#forgot">Forgot password?</a></p></form>
+<form id="register" hidden><h2>Create your account</h2>
+<label>Email<input name="email" type="email" required></label>
+<label>Password (8 or more characters)<input name="password" type="password" minlength="8" maxlength="72" required></label>
+<button>Register</button><p><a href="#login">Back to log in</a></p></form>
+<form id="forgot" hidden><h2>Get a reset code</h2>
+<label>Email<input name="email" type="email" required></label>
+<button>Get OTP</button><p><a href="#login">Back to log in</a></p></form>
+<form id="reset" hidden><h2>Set a new password</h2>
+<label>Email<input name="email" type="email" required></label>
+<label>6-digit OTP<input name="otp" inputmode="numeric" maxlength="6" required></label>
+<label>New password<input name="password" type="password" minlength="8" maxlength="72" required></label>
+<button>Reset password</button><p><a href="#login">Back to log in</a></p></form>
+<div id="dash" hidden><h2>Dashboard</h2><p id="who"></p>
+<button id="users" type="button" hidden>List all users</button><ul id="list"></ul>
+<button id="logout" type="button" class="danger">Log out</button></div>
+<div id="msg" role="status"></div></main><script src="app.js"></script></body></html>
