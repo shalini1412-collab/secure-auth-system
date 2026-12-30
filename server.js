@@ -14,6 +14,7 @@ const User = mongoose.model('User', new mongoose.Schema({
 }));
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(helmet(), express.json({ limit: '10kb' }), cookie(), express.static('public'));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 100 }));
 const wrap = fn => (req, res, next) => fn(req, res, next).catch(next);
